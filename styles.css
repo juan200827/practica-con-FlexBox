@@ -1,0 +1,503 @@
+/* =========================================================
+   CAFÉ LA PLAZA - HOJA DE ESTILOS
+
+   GUÍA RÁPIDA DE LAS PROPIEDADES PRINCIPALES
+
+   display: flex    Convierte un elemento en contenedor flexible.
+                    Solo afecta a sus HIJOS DIRECTOS.
+
+   flex-direction   Define el eje principal:
+                    row    = en fila (de izquierda a derecha)
+                    column = en columna (de arriba hacia abajo)
+
+   justify-content  Distribuye los hijos en el EJE PRINCIPAL.
+                    En row actúa en horizontal; en column, en vertical.
+
+   align-items      Alinea los hijos en el EJE CRUZADO
+                    (el perpendicular al principal).
+
+   gap              Espacio entre los hijos. No agrega espacio
+                    en los bordes exteriores del contenedor.
+
+   flex-wrap        Decide si los hijos pueden saltar de línea:
+                    nowrap = no (valor por defecto)
+                    wrap   = sí
+
+   ÍNDICE
+   0. Estilos generales
+   1. Encabezado
+   2. Contenido principal
+   3. Barra lateral
+   4. Sección de productos
+   5. Tarjetas
+   6. Producto del día
+   7. Pie de página
+   8. Pantallas pequeñas
+   ========================================================= */
+
+
+/* =========================================================
+   0. ESTILOS GENERALES
+   ========================================================= */
+
+/* Reinicio básico para todos los elementos */
+* {
+  margin: 0;               /* Quita márgenes por defecto: los espacios los controlamos con gap */
+  padding: 0;              /* Quita rellenos por defecto (por ejemplo, el de las listas) */
+  box-sizing: border-box;  /* El ancho declarado incluye padding y borde (220px son 220px reales) */
+}
+
+body {
+  /* DECISIÓN: la página es una pila de tres bloques (header, main, footer) */
+  display: flex;
+  flex-direction: column;       /* column: los bloques van uno debajo del otro */
+  justify-content: flex-start;  /* flex-start: empiezan desde arriba, sin repartir huecos */
+  gap: 0;                       /* 0: en el diseño los tres bloques van pegados */
+  flex-wrap: nowrap;            /* nowrap: no queremos que un bloque salte a otra columna */
+
+  min-height: 100vh;            /* La página mide como mínimo el alto de la ventana */
+  font-family: Verdana, Geneva, sans-serif;
+  background-color: #faf6f1;
+  color: #3e2723;
+}
+
+ul {
+  list-style: none;        /* Quita las viñetas */
+}
+
+a {
+  color: inherit;          /* El enlace toma el color del texto que lo contiene */
+  text-decoration: none;   /* Quita el subrayado */
+}
+
+
+/* =========================================================
+   1. ENCABEZADO
+   [ logotipo ] [ ------- buscador ------- ] [ menú ]
+   ========================================================= */
+
+.encabezado {
+  /* display: flex pone logotipo, buscador y menú en una misma línea */
+  display: flex;
+
+  /* row: los tres elementos se leen de izquierda a derecha */
+  flex-direction: row;
+
+  /* space-between: envía el primer hijo (logo) al extremo izquierdo y
+     el último (menú) al extremo derecho.
+     Como el buscador tiene flex: 1 y llena el espacio sobrante, su efecto
+     se nota sobre todo si se quita el buscador o si el menú salta de línea.
+     Se deja porque garantiza el requisito de los extremos. */
+  justify-content: space-between;
+
+  /* align-items: center centra verticalmente los tres elementos,
+     aunque tengan alturas diferentes */
+  align-items: center;
+
+  /* 24px de separación mínima para que no se toquen entre sí */
+  gap: 24px;
+
+  /* wrap: en pantallas angostas, lo que no quepa baja a otra línea
+     en lugar de salirse de la pantalla */
+  flex-wrap: wrap;
+
+  padding: 18px 24px;
+  background-color: #3e2723;
+  color: #f5e6d8;
+}
+
+.logo {
+  font-size: 1.4rem;
+}
+
+/* RETO ADICIONAL: buscador */
+.buscador {
+  /* flex: 1 hace que el formulario crezca y ocupe TODO el espacio
+     libre entre el logotipo y el menú */
+  flex: 1;
+
+  /* Si queda con menos de 180px, baja de línea (gracias a flex-wrap) */
+  min-width: 180px;
+
+  /* También es contenedor flexible para que el campo interno se estire */
+  display: flex;
+  flex-direction: row;          /* row: el campo crece a lo ancho */
+  justify-content: flex-start;  /* El campo empieza desde la izquierda */
+  gap: 0;                       /* 0: solo hay un hijo, no hay nada que separar */
+  flex-wrap: nowrap;            /* nowrap: con un solo hijo no se necesita saltar de línea */
+}
+
+.buscador input {
+  flex: 1;                 /* El campo ocupa todo el ancho del formulario */
+  min-width: 0;            /* Permite que se encoja sin desbordarse */
+  padding: 10px 14px;
+  border: none;
+  border-radius: 6px;
+  font-family: inherit;
+}
+
+.menu {
+  /* display: flex pone los enlaces uno al lado del otro
+     (por defecto los <li> se muestran uno debajo del otro) */
+  display: flex;
+
+  /* row: menú horizontal */
+  flex-direction: row;
+
+  /* flex-end: si sobra espacio, los enlaces se agrupan a la derecha */
+  justify-content: flex-end;
+
+  /* Centra verticalmente cada enlace */
+  align-items: center;
+
+  /* gap crea una separación UNIFORME de 28px entre enlaces,
+     sin dejar un margen extra después del último */
+  gap: 28px;
+
+  /* wrap: si en el futuro se agregan más enlaces, bajan de línea */
+  flex-wrap: wrap;
+}
+
+.menu a:hover {
+  text-decoration: underline;
+}
+
+
+/* =========================================================
+   2. CONTENIDO PRINCIPAL
+   [ barra 220px ] [ ------- productos (el resto) ------- ]
+   ========================================================= */
+
+.contenido {
+  /* display: flex coloca la barra lateral y los productos lado a lado */
+  display: flex;
+
+  /* row: dos columnas, barra a la izquierda y productos a la derecha */
+  flex-direction: row;
+
+  /* flex-start: comienzan desde la izquierda. No queda espacio por repartir
+     porque la sección de productos usa flex: 1 */
+  justify-content: flex-start;
+
+  /* stretch: ambas columnas tienen la misma altura, así el fondo
+     de la barra lateral llega hasta abajo como en el diseño */
+  align-items: stretch;
+
+  /* 20px de separación entre la barra y los productos */
+  gap: 20px;
+
+  /* nowrap: los productos NUNCA deben pasar debajo de la barra en
+     escritorio; el salto de línea ocurre solo entre las tarjetas */
+  flex-wrap: nowrap;
+
+  /* flex: 1 (como hijo del body) hace que main ocupe el alto libre
+     y empuje el pie de página hacia abajo */
+  flex: 1;
+
+  padding: 20px;
+}
+
+
+/* =========================================================
+   3. BARRA LATERAL
+   ========================================================= */
+
+.barra-lateral {
+  /* flex: crecer | encogerse | tamaño base
+     0 0 220px = no crece, no se encoge y mide siempre 220px */
+  flex: 0 0 220px;
+
+  /* Contenedor flexible para ordenar el título y la lista */
+  display: flex;
+  flex-direction: column;       /* column: título arriba y lista debajo */
+  justify-content: flex-start;  /* Todo arriba, aunque la barra sea muy alta */
+  gap: 12px;                    /* Separación entre el título y la lista */
+  flex-wrap: nowrap;            /* nowrap: evita que la lista salte a otra columna */
+
+  padding: 14px;
+  background-color: #f0e4d7;
+  border-radius: 10px;
+}
+
+.barra-lateral h2 {
+  font-size: 1rem;
+}
+
+.categorias {
+  display: flex;                /* Permite controlar la distribución de las categorías */
+  flex-direction: column;       /* column: lista vertical, propia de una barra lateral */
+  justify-content: flex-start;  /* Las categorías se apilan desde arriba */
+  gap: 8px;                     /* Mismo espacio entre todas las categorías */
+  flex-wrap: nowrap;            /* nowrap: siempre en una sola columna */
+}
+
+.categorias a {
+  display: block;               /* El área clicable ocupa todo el ancho */
+  padding: 10px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+}
+
+.categorias a:hover,
+.categorias a.activa {
+  background-color: #5d4037;
+  color: #ffffff;
+}
+
+
+/* =========================================================
+   4. SECCIÓN DE PRODUCTOS
+   ========================================================= */
+
+.productos {
+  /* REQUISITO: flex: 1 hace que la sección ocupe todo el espacio
+     horizontal que deja libre la barra lateral */
+  flex: 1;
+  min-width: 0;                 /* Permite que se encoja para que las tarjetas puedan bajar de línea */
+
+  display: flex;
+  flex-direction: column;       /* column: título arriba y tarjetas debajo */
+  justify-content: flex-start;  /* El contenido comienza arriba */
+  gap: 12px;                    /* Separación entre el título y las tarjetas */
+  flex-wrap: nowrap;            /* nowrap: el título y la lista no forman columnas */
+}
+
+.productos h2 {
+  font-size: 1.2rem;
+}
+
+.lista-productos {
+  /* display: flex hace que las tarjetas se acomoden una junto a otra */
+  display: flex;
+
+  /* row: se llenan de izquierda a derecha, formando filas */
+  flex-direction: row;
+
+  /* wrap: ES LA CLAVE DE ESTA SECCIÓN. Cuando una tarjeta de 250px
+     no cabe en la fila, pasa a la siguiente. Con nowrap se saldrían
+     de la pantalla */
+  flex-wrap: wrap;
+
+  /* flex-start: las tarjetas se alinean desde la izquierda.
+     No usamos space-between porque el espacio entre tarjetas cambiaría
+     según el ancho y la última fila podría quedar muy separada */
+  justify-content: flex-start;
+
+  /* stretch: todas las tarjetas de una MISMA FILA tienen igual altura.
+     Esto permite que sus botones queden alineados */
+  align-items: stretch;
+
+  /* gap: exactamente 16px entre columnas y también entre filas */
+  gap: 16px;
+}
+
+
+/* =========================================================
+   5. TARJETAS
+   ========================================================= */
+
+.tarjeta {
+  /* Cada tarjeta ocupa un tercio del ancho disponible: 3 por fila */
+  flex: 0 0 calc((100% - 32px) / 3);
+
+  /* Cada tarjeta es a la vez hija (de la lista) y contenedor
+     flexible (de su propio contenido) */
+  display: flex;
+
+  /* column: imagen, nombre, descripción, precio y botón en vertical */
+  flex-direction: column;
+
+  /* flex-start: el contenido empieza arriba. El espacio sobrante
+     lo absorbe la descripción con flex: 1 */
+  justify-content: flex-start;
+
+  /* 8px uniformes entre cada parte de la tarjeta */
+  gap: 8px;
+
+  /* nowrap: el contenido nunca debe formar una segunda columna */
+  flex-wrap: nowrap;
+
+  padding-bottom: 14px;
+  background-color: #ffffff;
+  border: 2px solid #eaded3;
+  border-radius: 10px;
+  overflow: hidden;             /* Recorta el bloque de color en las esquinas redondeadas */
+}
+
+/* Bloque de color que hace de imagen */
+.imagen {
+  height: 110px;
+  flex-shrink: 0;               /* Evita que el bloque se aplaste */
+}
+
+/* Un color para cada producto (así evitamos estilos en línea) */
+.color-granizado { background-color: #8d6e63; }
+.color-tinto     { background-color: #6d4c41; }
+.color-capuchino { background-color: #a1887f; }
+.color-pandebono { background-color: #e0b36a; }
+.color-torta     { background-color: #795548; }
+.color-brownie   { background-color: #4e342e; }
+
+/* Margen lateral para el texto y el botón (la imagen va de borde a borde) */
+.tarjeta h3,
+.tarjeta p,
+.tarjeta button {
+  margin-left: 12px;
+  margin-right: 12px;
+}
+
+.tarjeta h3 {
+  font-size: 1rem;
+}
+
+.descripcion {
+  /* TRUCO PARA ALINEAR LOS BOTONES:
+     flex: 1 hace que la descripción ocupe todo el alto sobrante,
+     empujando el precio y el botón al fondo de la tarjeta.
+     Funciona aunque las descripciones tengan longitudes distintas */
+  flex: 1;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: #6d5a54;
+}
+
+.precio {
+  font-weight: bold;
+}
+
+.tarjeta button {
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+  background-color: #5d4037;
+  color: #ffffff;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.tarjeta button:hover {
+  background-color: #3e2723;
+}
+
+
+/* =========================================================
+   6. PRODUCTO DEL DÍA
+   ========================================================= */
+
+.tarjeta.destacada {
+  /* order cambia la posición VISUAL sin modificar el HTML.
+     Todas las tarjetas tienen order: 0 por defecto, así que
+     un -1 coloca esta tarjeta antes que las demás */
+  order: -1;
+
+  /* Estilo diferente: fondo crema y borde dorado */
+  background-color: #fff6dc;
+  border-color: #d4a017;
+}
+
+/* RETO ADICIONAL: etiqueta */
+.etiqueta {
+  /* align-self cambia la alineación en el eje cruzado SOLO de este hijo.
+     Como la tarjeta es column, el eje cruzado es el horizontal:
+     flex-end la envía a la derecha sin mover el resto del contenido */
+  align-self: flex-end;
+
+  margin-right: 12px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  background-color: #d4a017;
+  color: #2b1a16;
+  font-size: 0.7rem;
+  font-weight: bold;
+}
+
+
+/* =========================================================
+   7. PIE DE PÁGINA
+   [ horario ] [ dirección ] [ redes ]  -> mismo ancho
+   ========================================================= */
+
+.pie {
+  display: flex;                /* Coloca las tres secciones lado a lado */
+  flex-direction: row;          /* row: forman tres columnas */
+  justify-content: flex-start;  /* No sobra espacio: las columnas con flex: 1 lo llenan todo */
+  align-items: flex-start;      /* Los títulos quedan alineados arriba */
+  gap: 32px;                    /* Separación uniforme entre columnas */
+  flex-wrap: nowrap;            /* nowrap: las tres columnas siempre en la misma fila */
+
+  padding: 22px 24px;
+  background-color: #3e2723;
+  color: #d7c3b5;
+}
+
+.columna {
+  /* REQUISITO: mismo ancho para las tres.
+     flex: 1 equivale a flex: 1 1 0%. Todas parten de un tamaño base 0
+     y reciben partes iguales del espacio, sin importar su texto */
+  flex: 1;
+
+  /* Sin esto, una palabra muy larga podría ensanchar su columna */
+  min-width: 0;
+  overflow-wrap: anywhere;      /* Parte las palabras demasiado largas */
+
+  /* Cada columna también organiza su contenido con Flexbox */
+  display: flex;
+  flex-direction: column;       /* column: título y párrafos en vertical */
+  justify-content: flex-start;  /* El texto comienza arriba */
+  gap: 6px;                     /* Espacio pequeño y constante entre líneas */
+  flex-wrap: nowrap;            /* nowrap: el texto no se divide en subcolumnas */
+}
+
+.columna h2 {
+  font-size: 0.95rem;
+  color: #ffffff;
+}
+
+.columna p {
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+
+/* =========================================================
+   8. PANTALLAS PEQUEÑAS (celulares)
+   La barra (220px) y una tarjeta (250px) no caben juntas por
+   debajo de unos 560px, así que se apilan para no desbordarse
+   ========================================================= */
+
+@media (max-width: 900px) {
+  .tarjeta {
+    flex-basis: calc((100% - 16px) / 2);
+  }
+}
+
+@media (max-width: 560px) {
+  .tarjeta {
+    flex-basis: 100%;
+  }
+
+  .contenido {
+    flex-direction: column;     /* column: barra arriba y productos debajo */
+  }
+
+  .barra-lateral {
+    flex: none;                 /* En column, los 220px pasarían a ser ALTO: se anulan */
+  }
+
+  .productos {
+    flex: none;                 /* Su alto depende de su contenido */
+  }
+
+  .lista-productos {
+    justify-content: center;    /* Con una tarjeta por fila, se ve mejor centrada */
+  }
+
+  .pie {
+    flex-direction: column;     /* Las columnas se apilan y conservan el mismo ancho */
+    align-items: stretch;       /* Cada una ocupa todo el ancho disponible */
+  }
+
+  .columna {
+    flex: none;
+  }
+}

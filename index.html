@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<!-- Indica al navegador que el documento usa HTML5 -->
+<html lang="es">
+<!-- lang="es" informa que el contenido está en español -->
+
+<head>
+  <!-- CONFIGURACIÓN DEL DOCUMENTO -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Café La Plaza</title>
+  <!-- Hoja de estilos externa -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <!-- ENCABEZADO -->
+  <header class="encabezado">
+    <h1 class="logo">Café La Plaza</h1>
+
+    
+    <nav>
+      <ul class="menu">
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#menu">Menú</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="contenido" id="inicio">
+    <aside class="barra-lateral">
+      <h2>Categorías</h2>
+      <ul class="categorias">
+        <li><a href="#menu" class="activa">Bebidas calientes</a></li>
+        <li><a href="#menu">Bebidas frías</a></li>
+        <li><a href="#menu">Panadería</a></li>
+        <li><a href="#menu">Postres</a></li>
+      </ul>
+    </aside>
+
+    <section class="productos" id="menu">
+      <h2>Nuestro menú</h2>
+
+      <div class="lista-productos">
+        <article class="tarjeta">
+          <div class="imagen color-tinto" aria-hidden="true"></div>
+          <h3>Tinto</h3>
+          <p class="descripcion">Café de origen, preparado en greca.</p>
+          <p class="precio">$ 2.500</p>
+          <button type="button">Agregar</button>
+        </article>
+
+        <article class="tarjeta">
+          <div class="imagen color-capuchino" aria-hidden="true"></div>
+          <h3>Capuchino</h3>
+          <p class="descripcion">Espresso con leche espumada.</p>
+          <p class="precio">$ 6.500</p>
+          <button type="button">Agregar</button>
+        </article>
+
+        <article class="tarjeta">
+          <div class="imagen color-pandebono" aria-hidden="true"></div>
+          <h3>Pandebono</h3>
+          <p class="descripcion">Recién horneado con queso y almidón de yuca, siguiendo la receta tradicional de la casa.</p>
+          <p class="precio">$ 3.000</p>
+          <button type="button">Agregar</button>
+        </article>
+
+        <!-- Producto del día: aparece primero gracias a order en CSS -->
+        <article class="tarjeta destacada">
+          <div class="imagen color-granizado" aria-hidden="true"></div>
+          <span class="etiqueta">Producto del día</span>
+          <h3>Granizado de café</h3>
+          <p class="descripcion">Café, hielo y leche condensada, ideal para la tarde.</p>
+          <p class="precio">$ 9.000</p>
+          <button type="button">Agregar</button>
+        </article>
+
+        <article class="tarjeta">
+          <div class="imagen color-torta" aria-hidden="true"></div>
+          <h3>Torta de café</h3>
+          <p class="descripcion">Porción.</p>
+          <p class="precio">$ 7.500</p>
+          <button type="button">Agregar</button>
+        </article>
+
+        <article class="tarjeta">
+          <div class="imagen color-brownie" aria-hidden="true"></div>
+          <h3>Brownie</h3>
+          <p class="descripcion">Chocolate con nueces.</p>
+          <p class="precio">$ 5.500</p>
+          <button type="button">Agregar</button>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- PIE DE PÁGINA -->
+  <footer class="pie" id="contacto">
+    <section class="columna">
+      <h2>Horario de atención</h2>
+      <p>Lunes a sábado</p>
+      <p>7:00 a. m. a 7:00 p. m.</p>
+    </section>
+
+    <section class="columna">
+      <h2>Dirección</h2>
+      <p>Calle 21 # 14-35</p>
+      <p>Armenia, Quindío</p>
+    </section>
+
+    <section class="columna">
+      <h2>Redes sociales</h2>
+      <p><a href="#">Instagram</a> · <a href="#">Facebook</a> · <a href="#">WhatsApp</a></p>
+    </section>
+  </footer>
+</body>
+</html>
